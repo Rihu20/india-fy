@@ -1,0 +1,30 @@
+# EXAMPLE optional holidays file for calendar year 2026 - major gazetted (central
+# government) holidays. Every date is marked verify: true. Festival dates follow the
+# lunar calendar and were NOT taken from the official list; check them against the
+# DoPT / MHA holiday notification for 2026 (and your state's list) before relying on them.
+#
+# Use it:
+#   india-fy calendar --fy 2026-27 --holidays examples/holidays_2026.yaml
+#   (Python) build_calendar("2026-27", holidays=load_holidays() | load_holidays("examples/holidays_2026.yaml", years=[2026, 2027]))
+#
+# Each entry: {date: YYYY-MM-DD, name: ..., verify: true}. Extra keys are ignored by the loader.
+source: "Example only - verify against the Government of India holiday list for 2026 (DoPT Office Memorandum)"
+last_verified: null
+holidays:
+  - {date: 2026-01-26, name: Republic Day, verify: true}
+  - {date: 2026-03-04, name: Holi, verify: true}
+  - {date: 2026-03-21, name: Id-ul-Fitr, verify: true}
+  - {date: 2026-03-26, name: Ram Navami, verify: true}
+  - {date: 2026-03-31, name: Mahavir Jayanti, verify: true}
+  - {date: 2026-04-03, name: Good Friday, verify: true}
+  - {date: 2026-05-01, name: Buddha Purnima, verify: true}
+  - {date: 2026-05-27, name: Id-ul-Zuha (Bakrid), verify: true}
+  - {date: 2026-06-26, name: Muharram, verify: true}
+  - {date: 2026-08-15, name: Independence Day, verify: true}
+  - {date: 2026-08-26, name: Milad-un-Nabi, verify: true}
+  - {date: 2026-09-04, name: Janmashtami, verify: true}
+  - {date: 2026-10-02, name: Gandhi Jayanti, verify: true}
+  - {date: 2026-10-20, name: Dussehra, verify: true}
+  - {date: 2026-11-08, name: Diwali (Deepavali), verify: true}
+  - {date: 2026-11-24, name: Guru Nanak Jayanti, verify: true}
+  - {date: 2026-12-25, name: Christmas, verify: true}

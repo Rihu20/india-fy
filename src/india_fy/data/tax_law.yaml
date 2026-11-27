@@ -1,0 +1,8 @@
+# Which income-tax law applies, and how its "year" is named.
+# Income-tax Act, 1961: income of a "previous year" (FY) is assessed in the following
+#   "assessment year" (AY) - FY 2025-26 -> AY 2026-27.
+# Income-tax Act, 2025 (from 01-Apr-2026): a single "tax year" = the financial year itself -
+#   FY 2026-27 -> Tax year 2026-27. "Assessment year" is no longer used.
+income_tax_act_2025_from: 2026-04-01
+source: "Income-tax Act, 2025 (in force from 01-Apr-2026): definition of 'tax year' replacing previous year / assessment year. Section numbers not recorded here - VERIFY."
+last_verified: 2026-11-27

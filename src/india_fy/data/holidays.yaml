@@ -1,0 +1,13 @@
+# Holidays used for due-date shifting. Only the three fixed national holidays are
+# bundled. Add state / gazetted holidays for your year in your own file and pass it
+# with --holidays (CLI) or holidays=load_holidays(path) (Python). Format:
+#   holidays:
+#     - {date: 2026-03-04, name: Holi}
+# Recurring holidays use month/day instead of date.
+source: "Ministry of Home Affairs - national holidays (Republic Day, Independence Day, Gandhi Jayanti)"
+last_verified: 2026-11-27
+recurring:
+  - {month: 1, day: 26, name: Republic Day}
+  - {month: 8, day: 15, name: Independence Day}
+  - {month: 10, day: 2, name: Gandhi Jayanti}
+holidays: []

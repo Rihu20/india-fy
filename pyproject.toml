@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "india-fy"
+version = "0.1.0"
+description = "Indian financial year / assessment year, FY & TDS quarters, GST period codes, QRMP mapping, and a GST/TDS/PF/ESI/advance-tax due-date calendar with .ics export."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Himanshu Dhyani" }]
+keywords = ["financial year", "assessment year", "india", "gst", "tds", "due dates", "compliance calendar", "ics", "qrmp"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = ["PyYAML>=5.4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+india-fy = "india_fy.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Rihu20/india-fy"
+Issues = "https://github.com/Rihu20/india-fy/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+india_fy = ["data/*.yaml"]  # due_dates, holidays, tax_law
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

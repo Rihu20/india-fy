@@ -1,0 +1,202 @@
+# Compliance due-date rules used by india-fy.
+#
+# Rule types (frequency):
+#   monthly     - one due date per month of the FY:   due.day of (period month + due.month_offset)
+#   quarterly   - one per FY quarter:                 due.day of (quarter-end month + due.month_offset)
+#   qrmp_month  - months 1 and 2 of each quarter only (IFF, PMT-06)
+#   annual      - one per FY: first due.month/due.day after the FY ends
+#   fixed       - several dates inside the FY (advance tax): dates[].month/day
+# "exceptions" override due for a period month (monthly) or quarter number (quarterly).
+# day may be "last" (last day of month); days beyond month end are clamped.
+# shift: next_working_day | previous_working_day | none   (default: settings.default_shift)
+#
+# IMPORTANT: statutory due dates do NOT move automatically for weekends/holidays and the
+# government often extends them by notification. Shifting is a planning convenience.
+# Check every entry in VERIFY.md.
+
+settings:
+  default_shift: next_working_day
+  weekend_days: [5, 6]          # Monday=0 ... Saturday=5, Sunday=6
+  last_verified: 2026-11-27
+
+state_groups:
+  # GSTR-3B (QRMP) staggered due dates - Notification 82/2020-Central Tax
+  gst_category_a: ["22", "23", "24", "25", "26", "27", "29", "30", "31", "32", "33", "34", "35", "36", "37"]
+  gst_category_b: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "38"]
+
+due_dates:
+  # ------------------------------------------------------------------ GST
+  - id: gstr1_monthly
+    name: GSTR-1 (monthly)
+    category: GST
+    frequency: monthly
+    due: {day: 11, month_offset: 1}
+    source: "Sec 37 CGST Act; Rule 59(1); Notification 83/2020-CT"
+    last_verified: 2026-11-27
+  - id: gstr1_qrmp
+    name: GSTR-1 (quarterly, QRMP)
+    category: GST
+    frequency: quarterly
+    due: {day: 13, month_offset: 1}
+    source: "Rule 59(1) proviso; Notification 83/2020-CT"
+    last_verified: 2026-11-27
+  - id: iff
+    name: Invoice Furnishing Facility (IFF, QRMP optional)
+    category: GST
+    frequency: qrmp_month
+    due: {day: 13, month_offset: 1}
+    source: "Rule 59(2) CGST Rules"
+    last_verified: 2026-11-27
+  - id: gstr3b_monthly
+    name: GSTR-3B (monthly)
+    category: GST
+    frequency: monthly
+    due: {day: 20, month_offset: 1}
+    source: "Rule 61(5) CGST Rules"
+    last_verified: 2026-11-27
+  - id: gstr3b_qrmp_a
+    name: GSTR-3B (quarterly, QRMP, category A states)
+    category: GST
+    frequency: quarterly
+    states: gst_category_a
+    due: {day: 22, month_offset: 1}
+    source: "Notification 82/2020-CT read with Rule 61(5) proviso"
+    last_verified: 2026-11-27
+  - id: gstr3b_qrmp_b
+    name: GSTR-3B (quarterly, QRMP, category B states)
+    category: GST
+    frequency: quarterly
+    states: gst_category_b
+    due: {day: 24, month_offset: 1}
+    source: "Notification 82/2020-CT read with Rule 61(5) proviso"
+    last_verified: 2026-11-27
+  - id: pmt06
+    name: PMT-06 tax payment (QRMP, months 1 and 2)
+    category: GST
+    frequency: qrmp_month
+    due: {day: 25, month_offset: 1}
+    source: "Rule 61A / Notification 85/2020-CT"
+    last_verified: 2026-11-27
+  - id: cmp08
+    name: CMP-08 (composition, quarterly payment)
+    category: GST
+    frequency: quarterly
+    due: {day: 18, month_offset: 1}
+    source: "Rule 62 CGST Rules"
+    last_verified: 2026-11-27
+  - id: gstr4
+    name: GSTR-4 (composition, annual)
+    category: GST
+    frequency: annual
+    due: {month: 4, day: 30}
+    source: "Rule 62 CGST Rules (as amended by Notification 21/2019 & 73/2020)"
+    last_verified: 2026-11-27
+  - id: gstr9
+    name: GSTR-9 annual return
+    category: GST
+    frequency: annual
+    due: {month: 12, day: 31}
+    source: "Sec 44 CGST Act; Rule 80"
+    last_verified: 2026-11-27
+  - id: gstr9c
+    name: GSTR-9C reconciliation statement
+    category: GST
+    frequency: annual
+    due: {month: 12, day: 31}
+    source: "Sec 44 CGST Act; Rule 80(3)"
+    last_verified: 2026-11-27
+
+  # ------------------------------------------------------------------ TDS / TCS
+  - id: tds_payment
+    name: TDS/TCS deposit (challan ITNS 281)
+    category: TDS
+    frequency: monthly
+    due: {day: 7, month_offset: 1}
+    exceptions:
+      3: {day: 30, month_offset: 1}     # deductions in March: 30 April
+    source: "Rule 30 / Rule 37CA Income-tax Rules, 1962"
+    last_verified: 2026-11-27
+  - id: tds_return_24q_26q
+    name: TDS return 24Q / 26Q / 27Q
+    category: TDS
+    frequency: quarterly
+    due: {day: 31, month_offset: 1}
+    exceptions:
+      4: {day: 31, month_offset: 2}     # Q4: 31 May
+    source: "Rule 31A Income-tax Rules"
+    last_verified: 2026-11-27
+  - id: tcs_return_27eq
+    name: TCS return 27EQ
+    category: TDS
+    frequency: quarterly
+    due: {day: 15, month_offset: 1}
+    exceptions:
+      4: {day: 15, month_offset: 2}     # Q4: 15 May
+    source: "Rule 31AA Income-tax Rules"
+    last_verified: 2026-11-27
+  - id: form16a
+    name: Form 16A (TDS certificate, non-salary)
+    category: TDS
+    frequency: quarterly
+    due: {day: 15, month_offset: 2}
+    exceptions:
+      4: {day: 15, month_offset: 3}     # Q4: 15 June
+    source: "Rule 31(3) Income-tax Rules"
+    last_verified: 2026-11-27
+  - id: form16
+    name: Form 16 (salary TDS certificate)
+    category: TDS
+    frequency: annual
+    due: {month: 6, day: 15}
+    source: "Rule 31(3) Income-tax Rules"
+    last_verified: 2026-11-27
+
+  # ------------------------------------------------------------------ PF / ESI
+  - id: pf_ecr
+    name: EPF contribution & ECR
+    category: PF
+    frequency: monthly
+    due: {day: 15, month_offset: 1}
+    source: "Para 38 EPF Scheme, 1952"
+    last_verified: 2026-11-27
+  - id: esi_contribution
+    name: ESI contribution
+    category: ESI
+    frequency: monthly
+    due: {day: 15, month_offset: 1}
+    source: "Regulation 31 ESI (General) Regulations, 1950"
+    last_verified: 2026-11-27
+
+  # ------------------------------------------------------------------ Income tax
+  - id: advance_tax
+    name: Advance tax instalment
+    category: ADVANCE_TAX
+    frequency: fixed
+    dates:
+      - {month: 6, day: 15, label: "1st instalment - 15% of tax"}
+      - {month: 9, day: 15, label: "2nd instalment - 45% of tax"}
+      - {month: 12, day: 15, label: "3rd instalment - 75% of tax"}
+      - {month: 3, day: 15, label: "4th instalment - 100% of tax (also presumptive 44AD/44ADA)"}
+    source: "Sec 211 Income-tax Act, 1961"
+    last_verified: 2026-11-27
+  - id: itr_non_audit
+    name: Income tax return (non-audit cases)
+    category: INCOME_TAX
+    frequency: annual
+    due: {month: 7, day: 31}
+    source: "Sec 139(1) Income-tax Act"
+    last_verified: 2026-11-27
+  - id: tax_audit_report
+    name: Tax audit report (Form 3CA/3CB-3CD)
+    category: INCOME_TAX
+    frequency: annual
+    due: {month: 9, day: 30}
+    source: "Sec 44AB Income-tax Act"
+    last_verified: 2026-11-27
+  - id: itr_audit
+    name: Income tax return (audit cases)
+    category: INCOME_TAX
+    frequency: annual
+    due: {month: 10, day: 31}
+    source: "Sec 139(1) Explanation 2 Income-tax Act"
+    last_verified: 2026-11-27
